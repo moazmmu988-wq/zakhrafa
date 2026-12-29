@@ -44,11 +44,14 @@ jobs:
       - name: Build release APK
         run: gradle assembleRelease --no-daemon --stacktrace
 
+      - name: Name the APK for the fixed link
+        run: cp app/build/outputs/apk/release/app-release.apk zakhrafa.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: zakhrafa-release
-          path: app/build/outputs/apk/release/app-release.apk
+          path: zakhrafa.apk
           if-no-files-found: error
 
       - name: Publish the fixed latest release
@@ -56,7 +59,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --cleanup-tag -y || true
-          gh release create latest app/build/outputs/apk/release/app-release.apk#zakhrafa.apk \
+          gh release create latest zakhrafa.apk \
             --title "زخرفة" \
             --notes "أحدث نسخة من تطبيق زخرفة. الزخرفة كلها ببايثون على الجهاز، بدون إنترنت وبدون أي صلاحيات." \
             --latest
