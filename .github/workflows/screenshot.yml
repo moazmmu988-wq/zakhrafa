@@ -64,6 +64,12 @@ jobs:
             adb shell input swipe 540 1500 540 600 400
             sleep 2
             adb exec-out screencap -p > shot-arabic-2.png
+            adb shell input swipe 540 1500 540 600 400
+            sleep 2
+            adb exec-out screencap -p > shot-arabic-3.png
+            adb shell input swipe 540 1500 540 600 400
+            sleep 2
+            adb exec-out screencap -p > shot-arabic-4.png
             adb shell am force-stop com.moaz.zakhrafa
             adb shell am start -n com.moaz.zakhrafa/.MainActivity --es prefill_b64 "WmFraHJhZmEgMjAyNg==" --es filter "en"
             sleep 20
