@@ -3,6 +3,10 @@ name: screenshot
 on:
   workflow_dispatch:
 
+concurrency:
+  group: zakhrafa-screens
+  cancel-in-progress: true
+
 jobs:
   shot:
     runs-on: ubuntu-latest
