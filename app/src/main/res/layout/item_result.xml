@@ -34,11 +34,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="6dp"
-            android:fontFamily="@font/tajawal_bold"
-            android:lineSpacingExtra="7dp"
+            android:fontFamily="@font/amiri_regular"
+            android:lineSpacingExtra="9dp"
             android:textColor="@color/text"
             android:textDirection="firstStrong"
-            android:textSize="20sp" />
+            android:textSize="23sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
