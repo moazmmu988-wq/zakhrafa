@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">زخرفة</string>
+    <string name="tagline">يعمل بدون نت</string>
+    <string name="hint">اكتب هنا</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_ar">عربي</string>
+    <string name="filter_en">إنجليزي</string>
+    <string name="filter_sym">رموز</string>
+    <string name="copy">نسخ</string>
+    <string name="copied">اتنسخ</string>
+    <string name="empty">اكتب أي كلام فوق، وهتلاقي أشكاله هنا</string>
+    <string name="empty_filter">مفيش أشكال في القسم ده للنص اللي كتبته</string>
+    <string name="error">حصلت مشكلة في الزخرفة، جرّب تاني</string>
+</resources>
