@@ -83,6 +83,22 @@ public class MainActivity extends AppCompatActivity implements ResultAdapter.Lis
             render();
         });
 
+        String initialFilter = getIntent() == null ? null : getIntent().getStringExtra("filter");
+        if (initialFilter != null) {
+            filter = initialFilter;
+            int id = 0;
+            if ("ar".equals(initialFilter)) {
+                id = R.id.chip_ar;
+            } else if ("en".equals(initialFilter)) {
+                id = R.id.chip_en;
+            } else if ("sym".equals(initialFilter)) {
+                id = R.id.chip_sym;
+            } else {
+                id = R.id.chip_all;
+            }
+            chips.check(id);
+        }
+
         input.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
