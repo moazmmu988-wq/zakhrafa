@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 
 public class MainActivity extends AppCompatActivity implements ResultAdapter.Listener {
 
@@ -143,6 +144,9 @@ public class MainActivity extends AppCompatActivity implements ResultAdapter.Lis
     }
 
     private void scheduleCompute() {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
         ui.removeCallbacksAndMessages(COMPUTE_TOKEN);
         ui.postDelayed(() -> compute(input.getText().toString().trim()), COMPUTE_TOKEN, DEBOUNCE_MS);
     }
@@ -154,29 +158,34 @@ public class MainActivity extends AppCompatActivity implements ResultAdapter.Lis
             render();
             return;
         }
-        worker.execute(() -> {
-            List<StyleResult> result;
-            boolean failed = false;
-            try {
-                result = StyleResult.parse(Decorator.decorateJson(text));
-            } catch (Throwable t) {
-                result = new ArrayList<>();
-                failed = true;
-            }
-            final List<StyleResult> computed = result;
-            final boolean error = failed;
-            ui.post(() -> {
-                if (gen != generation) {
-                    return;
+        final Context appContext = getApplicationContext();
+        try {
+            worker.execute(() -> {
+                List<StyleResult> result;
+                boolean failed = false;
+                try {
+                    result = StyleResult.parse(Decorator.decorateJson(appContext, text));
+                } catch (Throwable t) {
+                    result = new ArrayList<>();
+                    failed = true;
                 }
-                all.clear();
-                all.addAll(computed);
-                render();
-                if (error) {
-                    showMessage(getString(R.string.error));
-                }
+                final List<StyleResult> computed = result;
+                final boolean error = failed;
+                ui.post(() -> {
+                    if (gen != generation || isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    all.clear();
+                    all.addAll(computed);
+                    render();
+                    if (error) {
+                        showMessage(getString(R.string.error));
+                    }
+                });
             });
-        });
+        } catch (RejectedExecutionException ignored) {
+            // النشاط بيتقفل، مفيش داعي نكمل
+        }
     }
 
     private void render() {
@@ -218,6 +227,7 @@ public class MainActivity extends AppCompatActivity implements ResultAdapter.Lis
 
     @Override
     protected void onDestroy() {
+        ui.removeCallbacksAndMessages(COMPUTE_TOKEN);
         worker.shutdownNow();
         super.onDestroy();
     }
