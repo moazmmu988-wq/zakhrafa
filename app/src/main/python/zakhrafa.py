@@ -145,7 +145,7 @@ def tatweel(text):
         if _is_arabic(ch) and ch not in _NO_FORWARD and ch != TATWEEL:
             nxt = text[i + 1] if i + 1 < n else ""
             if nxt and (_is_arabic(nxt) or nxt == TATWEEL) and not _is_mark(nxt):
-                out.append(TATWEEL)
+                out.append(TATWEEL * 2)
     return "".join(out)
 
 
