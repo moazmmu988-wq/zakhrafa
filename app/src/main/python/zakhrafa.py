@@ -145,7 +145,7 @@ def tatweel(text):
         if _is_arabic(ch) and ch not in _NO_FORWARD and ch != TATWEEL:
             nxt = text[i + 1] if i + 1 < n else ""
             if nxt and (_is_arabic(nxt) or nxt == TATWEEL) and not _is_mark(nxt):
-                out.append(TATWEEL * 2)
+                out.append(TATWEEL * 3)
     return "".join(out)
 
 
@@ -174,11 +174,10 @@ STYLES = [
     # ---- عربي ----
     ("tatweel", "تطويل", "ar", tatweel),
     ("tatweel_frame", "تطويل بإطار", "ar",
-     lambda t: "\ufd3f" + tatweel(t) + "\ufd3e"),
-    ("ar_classic", "إطار كلاسيكي", "ar", _frame("\ufd3f", "\ufd3e")),
-    ("ar_classic_rev", "إطار معكوس", "ar", _frame("\ufd3e", "\ufd3f")),
+     lambda t: "\u06de " + tatweel(t) + " \u06de"),
+    ("ar_classic", "إطار كلاسيكي", "ar", _frame("\u2740 \u06e9 ", " \u06e9 \u2740")),
     ("ar_star", "نجمة عربية", "ar", _frame("\u06de ", " \u06de")),
-    ("ar_ornate", "زخرفة فاخرة", "ar", _frame("\ufd3f\u06de ", " \u06de\ufd3e")),
+    ("ar_ornate", "زخرفة فاخرة", "ar", _frame("\u2726 \u06de ", " \u06de \u2726")),
     ("ar_quran", "زخرفة مصحفية", "ar", _frame("\u06e9 ", " \u06e9")),
     ("ar_flower", "زهرة عربية", "ar", _frame("\u2740 ", " \u2740")),
     # ---- إنجليزي ----
